@@ -1,0 +1,18 @@
+use extendr_api::prelude::*;
+use comrak::{markdown_to_html, Options};
+
+/// Render markdown to HTML
+/// @noRd
+/// @keywords Internal
+#[extendr]
+fn markdown_to_html_(md: &str) -> String {
+    markdown_to_html(md, &Options::default())
+}
+
+// Macro to generate exports.
+// This ensures exported functions are registered with R.
+// See corresponding C code in `entrypoint.c`.
+extendr_module! {
+    mod comrak;
+    fn markdown_to_html_;
+}
