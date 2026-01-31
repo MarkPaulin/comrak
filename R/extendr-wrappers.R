@@ -15,5 +15,10 @@ NULL
 #' @keywords Internal
 markdown_to_html_ <- function(md) .Call(wrap__markdown_to_html_, md)
 
+#' Convert markdown to XML
+#' @noRd
+#' @keywords Internal
+markdown_to_xml_ <- function(md) .Call(wrap__markdown_to_xml_, md)
+
 
 # nolint end
